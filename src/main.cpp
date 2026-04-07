@@ -30,6 +30,8 @@ if ((millis() - lastDebounceTime) > debounceDelay) {
       if (currentHzMode > maxHzMode) {
         currentHzMode = 0;
       }
+      Serial.print("Mode: ");
+      Serial.println(currentHzMode);
     }
   }
 }
@@ -39,7 +41,6 @@ lastButtonState = reading;
 void loop() {
   checkButton();
   long hertz = 0;
-  Serial.println(currentHzMode);
   switch (currentHzMode) {
     case 0: hertz = 500; break;
     case 1: hertz = 250;  break;
